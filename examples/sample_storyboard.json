@@ -1,0 +1,127 @@
+{
+  "title": "LearnLLM Local Studio",
+  "subtitle": "Grounded Audio and Video Overviews without uploading your docs",
+  "format": "explainer",
+  "theme": "editorial",
+  "hosts": {
+    "host_a": "Maya",
+    "host_b": "Sam"
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "title",
+      "eyebrow": "LOCAL-FIRST EXPLAINER STUDIO",
+      "heading": "LearnLLM: Private Audio & Video Overviews",
+      "subheading": "Turn local Markdown, folders, PDFs, and URLs into grounded podcasts and 1080p explainer videos.",
+      "visual": {
+        "bullets": [
+          "MIT & Apache 2.0 stack",
+          "MCP Server + CLI",
+          "Whole or Focused reading"
+        ]
+      },
+      "beats": [
+        {
+          "speaker": "host_a",
+          "text": "LearnLLM turns your local documents into narrated podcasts and 1080p explainer videos without uploading a single file to a third-party site.",
+          "reveal": 3,
+          "pause_after_ms": 260
+        }
+      ],
+      "citations": ["README.md"]
+    },
+    {
+      "id": "s2",
+      "type": "diagram",
+      "eyebrow": "ARCHITECTURE",
+      "heading": "One pipeline from raw docs to finished media",
+      "subheading": "Local ingestion feeds both multi-speaker audio and beat-synced visual scenes.",
+      "visual": {
+        "mermaid": "flowchart LR\n  S[\"Local Sources\"] --> G[\"SQLite FTS5 Grounding\"]\n  G --> A[\"Podcast Script / Storyboard\"]\n  A --> T[\"Kokoro Local TTS\"]\n  T --> V[\"Playwright + FFmpeg MP4\"]",
+        "callouts": [
+          "Whole mode or focused retrieval with citations",
+          "Exact TTS clip durations drive every visual reveal"
+        ]
+      },
+      "beats": [
+        {
+          "speaker": "host_b",
+          "text": "First, LearnLLM indexes your files locally in SQLite and builds a cited evidence pack for either the whole document or a focused question.",
+          "reveal": 1,
+          "pause_after_ms": 220
+        },
+        {
+          "speaker": "host_a",
+          "text": "Then local Kokoro voices synthesize each narration beat, and Playwright plus FFmpeg sync every slide reveal to the exact millisecond.",
+          "reveal": 2,
+          "pause_after_ms": 260
+        }
+      ],
+      "citations": ["PLAN.md :: Architecture"]
+    },
+    {
+      "id": "s3",
+      "type": "comparison",
+      "eyebrow": "TWO WAYS TO RUN",
+      "heading": "Offline Ollama or Agent-Authored MCP",
+      "visual": {
+        "left": {
+          "title": "100% Offline Mode",
+          "tag": "OLLAMA",
+          "points": [
+            "Runs completely air-gapped on your machine",
+            "CLI or MCP one-shot audio and video commands",
+            "Zero cloud tokens or API keys"
+          ]
+        },
+        "right": {
+          "title": "Agent-Authored Mode",
+          "tag": "MCP HOST",
+          "points": [
+            "Your coding agent reads the grounded evidence pack",
+            "Authors bespoke scripts and Mermaid storyboards",
+            "LearnLLM renders voices and 1080p MP4 locally"
+          ]
+        }
+      },
+      "beats": [
+        {
+          "speaker": "host_b",
+          "text": "When you want zero cloud calls, point LearnLLM at Ollama and run completely offline from the terminal or MCP.",
+          "reveal": 1,
+          "pause_after_ms": 220
+        },
+        {
+          "speaker": "host_a",
+          "text": "Or let your MCP agent design the storyboard directly and hand it to LearnLLM for fast, local voice and video rendering.",
+          "reveal": 2,
+          "pause_after_ms": 260
+        }
+      ],
+      "citations": ["DECISIONS.md :: ADR-005"]
+    },
+    {
+      "id": "s4",
+      "type": "summary",
+      "eyebrow": "READY TO USE",
+      "heading": "Portable on every device",
+      "visual": {
+        "bullets": [
+          "Install anywhere with uvx or pip",
+          "Outputs MP3, MP4, SRT captions, and clickable deck.html",
+          "Pluggable mlx-audio, podcast-creator, and Open Notebook bridge"
+        ]
+      },
+      "beats": [
+        {
+          "speaker": "host_b",
+          "text": "Push it to GitHub once, install it on any laptop with uv, and generate podcasts, explainer videos, and interactive decks directly from your local files.",
+          "reveal": 3,
+          "pause_after_ms": 300
+        }
+      ],
+      "citations": ["README.md"]
+    }
+  ]
+}

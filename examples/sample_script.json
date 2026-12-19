@@ -1,0 +1,35 @@
+{
+  "title": "How LearnLLM Works Locally",
+  "subtitle": "Grounded Audio and Video Overviews on your own machine",
+  "format": "brief",
+  "hosts": {
+    "host_a": "Maya",
+    "host_b": "Sam"
+  },
+  "turns": [
+    {
+      "speaker": "host_a",
+      "text": "Today we are looking at LearnLLM, a local-first explainer studio that turns your notes, folders, and PDFs into audio podcasts and narrated videos.",
+      "pause_after_ms": 220
+    },
+    {
+      "speaker": "host_b",
+      "text": "The big difference from cloud tools is that voice synthesis, visual rendering, and video encoding all happen directly on your own hardware using MIT and Apache 2.0 components.",
+      "pause_after_ms": 260
+    },
+    {
+      "speaker": "host_a",
+      "text": "And you can either feed it a whole repository of docs, or give it a narrow focus question so it pulls only the exact cited passages you care about.",
+      "pause_after_ms": 240
+    },
+    {
+      "speaker": "host_b",
+      "text": "Pair that with the MCP server, and any coding agent can read your docs and render a clean 1080p explainer video in one shot.",
+      "pause_after_ms": 300
+    }
+  ],
+  "citations": [
+    "README.md :: Features",
+    "PLAN.md :: System Architecture"
+  ]
+}
