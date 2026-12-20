@@ -50,7 +50,7 @@ uv tool install --python 3.12 "git+https://github.com/michaelolof/learnllm.git"
 uv tool update-shell
 ```
 
-This puts both `learnllm` (CLI) and `learnllm-mcp` (MCP server) into `~/.local/bin`. Restart your terminal (or run `source ~/.zshrc` on macOS/zsh) if `learnllm` isn't immediately found.
+This puts both `learnllm` (CLI) and `learnllm-mcp` (MCP server) into `~/.local/bin` and adds it to your shell config (`~/.zshenv` on macOS/zsh). Open a new terminal tab (or run `source ~/.zshenv` on zsh) so `learnllm` is on your `PATH`.
 
 ### Option B: Install from a local clone (for development or customization)
 
@@ -92,7 +92,7 @@ What `learnllm setup` does:
 1. Creates `~/.learnllm/config.toml` with sensible defaults.
 2. Downloads and caches the Apache 2.0 **Kokoro-82M ONNX** TTS model & voice pack (~300 MB) into `~/.cache/learnllm/models/kokoro/`.
 3. Caches Mermaid JS into `~/.cache/learnllm/assets/` so diagram scenes render 100% offline.
-4. Installs Playwright's headless Chromium browser for crisp 1080p frame rendering.
+4. Installs Playwright's headless Chromium browser for crisp 1080p frame rendering. *(If you already have Google Chrome installed and want to skip this ~150 MB download, run `learnllm setup --skip-browser` — LearnLLM falls back to system Chrome automatically.)*
 
 ### Quick 15-Second Smoke Test (No Ollama Needed)
 
@@ -322,7 +322,7 @@ Edit `~/.learnllm/config.toml` (created by `learnllm setup`) or override via env
 
 ## Troubleshooting
 
-- **`learnllm: command not found` after `uv tool install`:** `uv` installs tool binaries into `~/.local/bin`. Run `uv tool update-shell`, then restart your terminal (or run `source ~/.zshrc`).
+- **`learnllm: command not found` after `uv tool install`:** `uv` installs tool binaries into `~/.local/bin` (which isn't on macOS `PATH` by default when `uv` is installed via Homebrew). Run `uv tool update-shell`, then open a new terminal tab (or run `source ~/.zshenv` on zsh).
 - **`ffmpeg` missing:** Install via `brew install ffmpeg` (macOS) or `apt install ffmpeg` (Linux) and re-run `learnllm doctor`.
 - **Chromium missing when rendering video:** Run `learnllm setup` (or `uv run playwright install chromium`).
 - **Offline mode reports LLM offline:** Start Ollama (`ollama serve`) and pull the configured model (`ollama pull qwen2.5:14b`), or use Agent-authored MCP mode (`prepare_grounding` → `render_video_from_storyboard`) which needs no local LLM.
