@@ -108,6 +108,60 @@ Outputs are written to `~/.learnllm/outputs/` (or pass `-o ./my-outputs`).
 
 ## Connecting as an MCP Server
 
+### VS Code (Copilot Agent Mode)
+
+VS Code uses a `"servers"` schema (with `"type": "stdio"`) in either:
+- **Global (all workspaces):** run Command Palette → **`MCP: Open User Configuration`**
+  - macOS: `~/Library/Application Support/Code/User/mcp.json`
+  - Linux: `~/.config/Code/User/mcp.json`
+  - Windows: `%APPDATA%\Code\User\mcp.json`
+- **Single project:** `.vscode/mcp.json` in your workspace root
+
+**From GitHub via `uvx` (zero manual clone on a new machine):**
+
+```json
+{
+  "servers": {
+    "learnllm": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--python", "3.12",
+        "--from", "git+https://github.com/michaelolof/learnllm.git",
+        "learnllm-mcp"
+      ]
+    }
+  }
+}
+```
+
+**Or from a local clone:**
+
+```json
+{
+  "servers": {
+    "learnllm": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--directory", "/path/to/learnllm-app",
+        "run", "learnllm-mcp"
+      ]
+    }
+  }
+}
+```
+
+> **Tip:** If VS Code reports `uvx` or `uv` is not found in `PATH`, replace `"uvx"` / `"uv"` with its full path from `which uvx` (e.g. `"/opt/homebrew/bin/uvx"` on Apple Silicon macOS).
+
+**Using it in VS Code:**
+1. Open the Chat panel and switch to **Agent** mode.
+2. Click the **Tools** icon to confirm `learnllm` tools are checked (click **Start** above the server in `mcp.json` if needed).
+3. Ask directly in chat, e.g.:
+   > *"Use learnllm to create an editorial explainer video of `./docs/` focusing on authentication and session tokens."*
+
+---
+
 ### Antigravity / Claude Desktop / Claude Code / Cursor
 
 If installed from GitHub via `uvx` (zero manual clone required on a new machine):
@@ -149,6 +203,19 @@ Run the MCP server over Streamable HTTP on one machine and connect from any devi
 
 ```bash
 learnllm-mcp --transport streamable-http --host 0.0.0.0 --port 8765
+```
+
+In VS Code `mcp.json`, connect to the remote server with:
+
+```json
+{
+  "servers": {
+    "learnllm": {
+      "type": "http",
+      "url": "http://<workstation-ip>:8765/mcp"
+    }
+  }
+}
 ```
 
 ---
