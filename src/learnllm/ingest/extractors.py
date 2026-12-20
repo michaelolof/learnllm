@@ -384,7 +384,7 @@ def _extract_url(url: str) -> ExtractedSource:
         )
 
     with httpx.Client(follow_redirects=True, timeout=30.0) as client:
-        resp = client.get(url, headers={"User-Agent": "learnllm/0.1 (+https://github.com/learnllm)"})
+        resp = client.get(url, headers={"User-Agent": "learnllm/0.1 (+https://github.com/michaelolof/learnllm)"})
         resp.raise_for_status()
         content_type = resp.headers.get("content-type", "").lower()
         raw = resp.text

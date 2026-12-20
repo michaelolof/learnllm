@@ -46,7 +46,7 @@ Every core dependency is **MIT or Apache 2.0** (free for personal and company us
 ### Option A: Install globally from GitHub (recommended for using on any device)
 
 ```bash
-uv tool install --python 3.12 "git+https://github.com/<your-username>/learnllm.git"
+uv tool install --python 3.12 "git+https://github.com/michaelolof/learnllm.git"
 ```
 
 This puts both `learnllm` (CLI) and `learnllm-mcp` (MCP server) on your `PATH`.
@@ -54,7 +54,7 @@ This puts both `learnllm` (CLI) and `learnllm-mcp` (MCP server) on your `PATH`.
 ### Option B: Install from a local clone (for development or customization)
 
 ```bash
-git clone https://github.com/<your-username>/learnllm.git
+git clone https://github.com/michaelolof/learnllm.git
 cd learnllm
 uv sync --python 3.12
 ```
@@ -65,13 +65,15 @@ Run commands with `uv run learnllm ...` (or install editable into your user tool
 
 ```bash
 # Apple Silicon Metal TTS acceleration (Kokoro / Chatterbox / Qwen3-TTS via MLX)
-uv pip install 'learnllm[mlx]'
+uv tool install --python 3.12 "learnllm[mlx] @ git+https://github.com/michaelolof/learnllm.git"
 
 # Direct lfnovo/podcast-creator LangGraph integration
-uv pip install 'learnllm[podcast-creator]'
+uv tool install --python 3.12 "learnllm[podcast-creator] @ git+https://github.com/michaelolof/learnllm.git"
 
 # YouTube URL transcript ingestion
-uv pip install 'learnllm[youtube]'
+uv tool install --python 3.12 "learnllm[youtube] @ git+https://github.com/michaelolof/learnllm.git"
+
+# Or inside a local clone: uv sync --python 3.12 --extra mlx --extra youtube
 ```
 
 ---
@@ -117,7 +119,7 @@ If installed from GitHub via `uvx` (zero manual clone required on a new machine)
       "command": "uvx",
       "args": [
         "--python", "3.12",
-        "--from", "git+https://github.com/<your-username>/learnllm.git",
+        "--from", "git+https://github.com/michaelolof/learnllm.git",
         "learnllm-mcp"
       ]
     }

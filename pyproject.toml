@@ -44,6 +44,11 @@ dev = [
     "ruff>=0.8",
 ]
 
+[project.urls]
+Homepage = "https://github.com/michaelolof/learnllm"
+Repository = "https://github.com/michaelolof/learnllm"
+Issues = "https://github.com/michaelolof/learnllm/issues"
+
 [project.scripts]
 learnllm = "learnllm.cli:app"
 learnllm-mcp = "learnllm.mcp_server:main"
